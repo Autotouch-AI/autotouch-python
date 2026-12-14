@@ -1,0 +1,86 @@
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-pypi
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate release version
+        id: release-version
+        run: |
+          python - <<'PYVERSION'
+          import os
+          from pathlib import Path
+          import tomllib
+
+          version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          ref_type = os.environ.get("GITHUB_REF_TYPE", "")
+          ref_name = os.environ.get("GITHUB_REF_NAME", "")
+          if ref_type == "tag":
+              expected = f"v{version}"
+              if ref_name != expected:
+                  raise SystemExit(f"Release tag {ref_name!r} must match pyproject.toml version: {expected!r}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"version={version}\n")
+          PYVERSION
+
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Build package
+        run: |
+          python -m pip install --upgrade pip build twine
+          rm -rf build dist dist-release
+          python -m build --outdir dist-release
+          python -m twine check dist-release/*
+
+      - name: Smoke test installed wheel
+        run: |
+          SMOKE_ROOT="$(mktemp -d "$RUNNER_TEMP/autotouch-wheel.XXXXXX")"
+          python -m venv "$SMOKE_ROOT/venv"
+          "$SMOKE_ROOT/venv/bin/python" -m pip install "$GITHUB_WORKSPACE"/dist-release/autotouch-*.whl
+          "$SMOKE_ROOT/venv/bin/python" - <<'PYSMOKE'
+          import os
+          import autotouch
+
+          expected = os.environ["EXPECTED_VERSION"]
+          assert autotouch.__version__ == expected, (autotouch.__version__, expected)
+          assert hasattr(autotouch, "AutotouchClient")
+          assert hasattr(autotouch, "AutotouchError")
+          assert hasattr(autotouch, "AutotouchAuthError")
+          assert hasattr(autotouch, "AutotouchAPIError")
+          print("Verified wheel version:", autotouch.__version__)
+          PYSMOKE
+        env:
+          EXPECTED_VERSION: ${{ steps.release-version.outputs.version }}
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist-release
+          skip-existing: true
