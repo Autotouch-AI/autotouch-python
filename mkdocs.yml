@@ -1,0 +1,63 @@
+site_name: Autotouch Python SDK
+site_url: https://autotouch-python.readthedocs.io/en/latest/
+site_description: Official Python SDK for Autotouch AI — the AI-first sales engagement platform.
+site_author: Autotouch AI
+repo_url: https://github.com/Autotouch-AI/autotouch-python
+repo_name: Autotouch-AI/autotouch-python
+copyright: Copyright &copy; 2026 <a href="https://www.autotouch.ai">Autotouch AI</a>
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://www.autotouch.ai
+      name: Autotouch AI
+    - icon: fontawesome/solid/book
+      link: https://www.autotouch.ai/docs
+      name: Autotouch Docs
+    - icon: fontawesome/brands/github
+      link: https://github.com/Autotouch-AI/autotouch-python
+      name: GitHub Repository
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/autotouch/
+      name: PyPI Package
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Authentication: authentication.md
+  - API Reference: api-reference.md
+  - Error Handling: errors.md
+  - Resources: resources.md

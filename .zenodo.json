@@ -1,0 +1,46 @@
+{
+  "title": "Autotouch Python SDK",
+  "upload_type": "software",
+  "description": "<p>Official Python SDK for <a href=\"https://www.autotouch.ai\">Autotouch AI</a> — the AI-first sales engagement platform for growing sales teams. Built with zero external runtime dependencies on the Python standard library, PEP 561 typed metadata, and full coverage for authentication, leads, and companies endpoints. Explore the <a href=\"https://www.autotouch.ai/docs\">Autotouch documentation</a> and <a href=\"https://www.autotouch.ai/docs/api/quickstart\">REST API quickstart</a> for scopes and integration guides.</p>",
+  "creators": [
+    {
+      "name": "Autotouch AI",
+      "affiliation": "Autotouch AI"
+    }
+  ],
+  "keywords": [
+    "autotouch",
+    "sales-engagement",
+    "outbound",
+    "crm",
+    "leads",
+    "ai-sales",
+    "python",
+    "sdk"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://www.autotouch.ai",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.autotouch.ai/docs",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.autotouch.ai/docs/api/quickstart",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://pypi.org/project/autotouch/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}
